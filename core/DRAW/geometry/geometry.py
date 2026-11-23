@@ -1,3 +1,5 @@
+#core.draw.geometry.geometry3D
+
 import numpy
 import OpenGL.GL as gl
 from core.DRAW.vertex import Vertex

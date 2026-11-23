@@ -205,6 +205,10 @@ class Renderer:
                 None
             )
 
+    def end_frame(self):
+        self.flush_texture_batch()
+
+
     def clear(self, color=(0.0, 0.0, 0.0, 1.0)):
         width, height = self.window.size
 
@@ -259,9 +263,19 @@ class Renderer:
         self.texture_batch = TextureBatch(texture,shader,shadervals,light_surface)
 
 
-    def add_texture_quad(self, texture, x, y, width, height,vshader=None,fshader=None,shadervals=None,light_surface=None):
+    def add_texture_quad(self, texture, x, y, width, height, vshader=None, 
+        fshader=None,shadervals=None, light_surface=None):
 
-        self.begin_texture_batch(texture,vshader,fshader,shadervals,light_surface)
+        self.begin_texture_batch(
+            texture, vshader, fshader, shadervals, light_surface
+        )
+
+        if self.texture_batch.full:
+            self.flush_texture_batch()
+
+            self.begin_texture_batch(
+                texture, vshader, fshader, shadervals, light_surface
+            )
 
         rw, rh = self.resolution
 
@@ -272,6 +286,7 @@ class Renderer:
         y2 = 1 - (y + height / 2) / rh * 2
 
         self.texture_batch.add(x1, y1, x2, y2)
+
         
     def flush_texture_batch(self):
 

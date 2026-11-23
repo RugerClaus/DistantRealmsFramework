@@ -1,6 +1,8 @@
 class TextureBatch:
 
-    def __init__(self,texture,shader,shadervals=None,light_texture=None):
+    MAX_QUADS = 10000
+
+    def __init__(self, texture, shader, shadervals=None, light_texture=None):
 
         self.texture = texture
         self.shader = shader
@@ -10,7 +12,7 @@ class TextureBatch:
         self.vertices = []
         self.indices = []
 
-    def add(self,x1,y1,x2,y2):
+    def add(self, x1, y1, x2, y2):
 
         index = len(self.vertices) // 4
 
@@ -25,3 +27,7 @@ class TextureBatch:
             index,index + 1,index + 2,
             index,index + 2,index + 3
         ])
+
+    @property
+    def full(self):
+        return len(self.vertices) // 16 >= self.MAX_QUADS
