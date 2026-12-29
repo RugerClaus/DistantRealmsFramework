@@ -22,10 +22,10 @@ class Button(UIElement):
     def __init__(self,system,id,text,position,font_size=30,action=None,active=True,styles=None):
         self.system = system
         self.id = id
-        super().__init__(position)
+        self.type = WIDGET.BUTTON
+        super().__init__(self.type,position)
         self.font_size = font_size
         self.text = str(text)
-        self.type = WIDGET.BUTTON
         hover_background = dark_gray
         idle_background = dark_gray
 
@@ -94,7 +94,6 @@ class Button(UIElement):
         self.text_surface = None
         self.text_rect = None
         self.scale()
-
 
     def load_styles(self, data):
         styles = self.styles.copy()

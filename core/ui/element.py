@@ -1,6 +1,6 @@
 class UIElement:
     def __init__(
-        self,visible=True,enabled=True,focusable=False,position=(0.5,0.5)):
+        self,type,visible=True,enabled=True,focusable=False,position=(0.5,0.5)):
         if not isinstance(position, tuple):
             raise TypeError("UIElement position must be a tuple: (x,y)")
         
@@ -17,3 +17,7 @@ class UIElement:
 
     def contains_point(self,position):
         pass
+
+    def get_type(self):
+        if self.type:
+            return self.type

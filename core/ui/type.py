@@ -11,6 +11,7 @@ class WIDGET(Enum):
     CENTERTEXT = auto()
     HEADER = auto()
     SELECT = auto()
+    TOOLTIP = auto()
 
 class COMPOSABLE(Enum):
     FORM = auto()

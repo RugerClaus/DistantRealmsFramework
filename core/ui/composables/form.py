@@ -7,7 +7,8 @@ from core.ui.UIManager import UIManager
 
 class Form(UIElement):
     def __init__(self, system):
-        super().__init__()
+        self.type = COMPOSABLE.FORM
+        super().__init__(self.type)
 
         self.system = system
         self.children = []
@@ -16,7 +17,6 @@ class Form(UIElement):
 
         self.ui = UIManager(system)
 
-        self.type = COMPOSABLE.FORM
         self.loaded = False
 
     def get_element(self, element_id):

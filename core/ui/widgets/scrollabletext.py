@@ -5,10 +5,10 @@ from core.util.colors import white
 
 class ScrollableText(UIElement):
     def __init__(self,system,id,font_size=40,position=(0.5,0.5),width=0.8,height=0.6,align="left",line_spacing=0.01,source=None,vertical_align="top",direction="down"):
-        super().__init__(position=position,focusable=True)
+        self.type=WIDGET.SCROLLABLETEXT
+        super().__init__(self.type,position=position,focusable=True)
         self.system=system
         self.id=id
-        self.type=WIDGET.SCROLLABLETEXT
         self.font_size=font_size
         self.position=tuple(position)
         self.x_ratio,self.y_ratio=self.position

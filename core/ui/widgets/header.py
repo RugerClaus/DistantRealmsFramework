@@ -1,21 +1,23 @@
 from core.ui.type import WIDGET
 from core.ui.element import UIElement
-from core.util.colors import white
+from core.util.colors import *
 class Header(UIElement):
-    def __init__(self, system, id, text, font_size=60, position=(0.5, 0.1),color=white):
-        super().__init__(position=position)
+    def __init__(self, system, id, text, font_size=60, position=(0.5, 0.1),color=black):
+        self.type = WIDGET.HEADER
+        super().__init__(self.type,position=position)
         self.system = system
         self.id = id
-        self.type = WIDGET.HEADER
         self.text = text
         self.font_size = font_size
         self.x_ratio, self.y_ratio = position
+        self.default_color = (255,0,0)
         self.color = color
         self.scale()
 
     def set_text(self, text,color = None):
         self.text = text
         self.color = color if color else self.default_color
+        self.scale()
 
     def scale(self):
         self.font = self.system.font.get_font(self.font_size)

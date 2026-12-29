@@ -1,3 +1,4 @@
+from core.ui.type import WIDGET
 from core.util.colors import white, black
 from core.ui.element import UIElement
 
@@ -14,8 +15,10 @@ class Tooltip(UIElement):
         background_color=white,
         text_color=black
     ):
+        self.type = WIDGET.TOOLTIP
 
         super().__init__(
+            self.type,
             focusable=False,
             position=(0, 0)
         )

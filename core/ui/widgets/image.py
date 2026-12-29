@@ -5,11 +5,11 @@ from helper import asset
 
 class Image(UIElement):
     def __init__(self, system, id, image, position=(0.5, 0.5), scale=None):
-        super().__init__(position=position)
+        self.type = WIDGET.IMAGE
+        super().__init__(self.type,position=position)
 
         self.system = system
         self.id = id
-        self.type = WIDGET.IMAGE
 
         self.image = asset(image)
 

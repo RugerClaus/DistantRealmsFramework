@@ -3,10 +3,10 @@ from core.ui.element import UIElement
 from core.util.colors import white
 class Query(UIElement):
     def __init__(self, system, id, text, font_size=40, position=(0.5, 0.2)):
-        super().__init__(position=position)
+        self.type = WIDGET.QUERY
+        super().__init__(self.type,position=position)
         self.system = system
         self.id = id
-        self.type = WIDGET.QUERY
         self.text = text
         self.font_size = font_size
         self.x_ratio, self.y_ratio = position

@@ -6,7 +6,8 @@ from core.util.colors import red, white, black
 class TextBox(UIElement):
 
     def __init__(self,system,id,position,dimensions=(0.1432,0.0926),font_size=30,is_active=False,is_password=False,text=None,char_limit=21):
-        super().__init__(focusable=True,position=position)
+        self.type = WIDGET.TEXTBOX  
+        super().__init__(self.type,focusable=True,position=position)
 
         self.system = system
         self.id = id
@@ -39,7 +40,6 @@ class TextBox(UIElement):
         self.cursor_visible = True
 
         self.is_active = is_active
-        self.type = WIDGET.TEXTBOX
         self.loaded = False
 
         self.font = None

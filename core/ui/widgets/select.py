@@ -7,7 +7,8 @@ import ast
 class Select(UIElement):
 
     def __init__(self, system, id, position, options, selected_option=None, font_size=30, width=0.25, height=0.05, padding=10, max_visible_options=3, is_active=False):
-        super().__init__(focusable=True, position=position)
+        self.type = WIDGET.SELECT
+        super().__init__(self.type,focusable=True, position=position)
         self.system = system
         self.id = id
         self.font_size = int(font_size)
@@ -22,7 +23,6 @@ class Select(UIElement):
         self.normalize_boolean_options()
         self.is_active = is_active
         self.is_open = False
-        self.type = WIDGET.SELECT
         self.loaded = False
         self.width = float(width)
         self.height = float(height)

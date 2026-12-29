@@ -5,14 +5,13 @@ from core.ui.UIManager import UIManager
 
 class Menu(UIElement):
     def __init__(self, system):
-        super().__init__()
+        self.type = COMPOSABLE.MENU
+        super().__init__(self.type)
 
         self.system = system
         self.children = []
 
         self.ui = UIManager(system)
-
-        self.type = COMPOSABLE.MENU
 
         self.loaded = False
 

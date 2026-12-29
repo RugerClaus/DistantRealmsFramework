@@ -9,7 +9,7 @@ class CenterText(UIElement):
         self.position=position
         self.text = text
         self.type = WIDGET.CENTERTEXT
-        super().__init__()
+        super().__init__(self.type,position=position)
 
     def draw(self):
         lines = self.text.split("\n")
