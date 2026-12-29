@@ -68,9 +68,9 @@ class UILoader:
             return Label(
                 self.system,
                 element_id,
-                data.get("text", ""),
-                tuple(data.get("position", [0, 0])),
-                font_size=data.get("font_size", 30),
+                data.get("text"),
+                data.get("font_size"),
+                tuple(data.get("position", [0.5, 0.5])),
                 color=tuple(data.get("color", [255, 255, 255]))
             )
 
