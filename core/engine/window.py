@@ -130,7 +130,7 @@ class Window:
         self.system.backend.backcompat.flip()
 
     def mark_surface_dirty(self, surface):
-        self.system.backend.backcompat.surface_cache_dirty.add(id(surface))
+        self.system.backend.backcompat.mark_surface_dirty(surface)
 
     def get_fps(self):
         return self.system.time.get_fps()

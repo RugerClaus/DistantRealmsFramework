@@ -12,7 +12,7 @@ from core.DRAW.texture import Texture
 blit_cache = {}
 texture_delete_queue = []
 geometry_cache = {}
-surface_cache_dirty = set()
+surface_cache_dirty = weakref.WeakKeyDictionary()
 gpu_queue = Queue()
 
 renderer = None
@@ -123,7 +123,7 @@ def line(surface, point_a, point_b, color, width=1):
             width
         )
 
-        surface_cache_dirty.add(id(surface))
+        surface_cache_dirty[surface] = True
 
         return
 
@@ -152,7 +152,7 @@ def polygon(surface, color, points):
             points
         )
 
-        surface_cache_dirty.add(id(surface))
+        surface_cache_dirty[surface] = True
 
         return
 
@@ -164,7 +164,7 @@ def rect(surface, color, rect, width=0, border_radius=None, shader=None, object=
             border_radius = 0
 
         pygame.draw.rect(surface, color, rect, width, border_radius=border_radius)
-        surface_cache_dirty.add(id(surface))
+        surface_cache_dirty[surface] = True
         return
 
     renderer.flush_texture_batch()
@@ -236,7 +236,7 @@ def circle(surface, color, center, radius, object=None):
             radius
         )
 
-        surface_cache_dirty.add(id(surface))
+        surface_cache_dirty[surface] = True
 
         return
 
@@ -329,9 +329,10 @@ def blit(surface,destination,area=None,vshader=None,fshader=None,shadervals=None
     else:
         texture = get_texture(surface)
 
-        if id(surface) in surface_cache_dirty:
+        if surface_cache_dirty.get(surface, False):
             texture.update(surface)
-            surface_cache_dirty.remove(id(surface))
+            surface_cache_dirty.pop(surface, None)
+
 
     if hasattr(destination,"x"):
         x = destination.centerx
@@ -381,7 +382,7 @@ def surface_fill(surface, color, rect=None, alpha=None):
     else:
         surface.fill((*color, alpha), rect)
 
-    surface_cache_dirty.add(id(surface))
+    surface_cache_dirty[surface] = True
 
 def delete_texture(surface):
 
@@ -403,13 +404,50 @@ def get_screen():
     return window
 
 def mark_surface_dirty(surface):
-    surface_cache_dirty.add(id(surface))
+    surface_cache_dirty[surface] = True
+
+def debug():
+    print("Textures:", len(blit_cache))
+    print("Dirty surfaces:", len(surface_cache_dirty))
+    print("Cached geometry:", len(geometry_cache))
+    print("Pending texture deletions:", len(texture_delete_queue))
+    print("Pending GPU tasks:", gpu_queue.qsize())
 
 def quit():
+
+    debug()
+
+    global renderer
+
+    if renderer is not None:
+
+        renderer.flush_texture_batch()
+
+        process_deleted_textures()
 
     for texture in list(blit_cache.values()):
         texture.delete()
 
     blit_cache.clear()
+
+    for entry in geometry_cache.values():
+        entry.vertex.delete()
+
+    geometry_cache.clear()
+
+    surface_cache_dirty.clear()
+
+    while not gpu_queue.empty():
+
+        try:
+            task, future = gpu_queue.get_nowait()
+
+            if not future.done():
+                future.cancel()
+
+        except Empty:
+            break
+
+    debug()
 
     pygame.quit()

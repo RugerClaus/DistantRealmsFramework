@@ -119,7 +119,7 @@ class System():
         if self.application:
             self.application.clean_up()
         self.system_state.set_state(SYSTEM_STATE.QUIT)
-        self.backend.pygame.quit()
+        self.backend.backcompat.quit()
         self.sys.exit()
 
     def initialize_application(self):
