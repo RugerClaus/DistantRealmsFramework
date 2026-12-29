@@ -15,6 +15,20 @@ from core.DRAW.geometry.billboard import Billboard
 class Geometry:
 
     renderer = None
+    resources = []
+
+    @classmethod
+    def register(cls, vertex):
+        cls.resources.append(vertex)
+
+    @classmethod
+    def cleanup(cls):
+
+        for vertex in cls.resources:
+            vertex.delete()
+
+        cls.resources.clear()
+
 
     @classmethod
     def init(cls, renderer):
@@ -44,6 +58,8 @@ class Geometry:
 
         vertex = Vertex(vertices, indices)
         vertex.create_data(attributes=4)
+
+        cls.register(vertex)
 
         if border_radius is not None:
             shader = cls.renderer.shader("roundedrectv", "roundedrectf")
@@ -94,6 +110,8 @@ class Geometry:
 
         vertex = Vertex(vertices, indices)
         vertex.create_data()
+
+        cls.register(vertex)
 
         return Line((x1, y1),(x2, y2),width,vertex.vao,vertex.vbo,len(indices),color,shader)
 
@@ -152,6 +170,8 @@ class Geometry:
 
         vertex = Vertex(vertices, indices)
         vertex.create_data()
+
+        cls.register(vertex)
 
         return Circle(centerx,centery,radius,vertex.vao,vertex.vbo,segments,len(indices),color,shader)
 
@@ -232,6 +252,8 @@ class Geometry:
         vertex = Vertex(vertices, indices)
         vertex.create_data_3d(6)
 
+        cls.register(vertex)
+
         return Cube(x, y, z,size,vertex.vao,vertex.vbo,len(indices),color,shader)
 
     @classmethod
@@ -296,6 +318,8 @@ class Geometry:
         vertex = Vertex(vertices, indices)
         vertex.create_data_3d()
 
+        cls.register(vertex)
+
         return Plane(
             x, y, z,
             width, depth,
@@ -353,6 +377,8 @@ class Geometry:
         vertex = Vertex(vertices, indices)
         vertex.create_data_textured()
 
+        cls.register(vertex)
+
         return Texture(x,y,w,h,vertex.vao,vertex.vbo,texture,shader)
 
     @classmethod
@@ -390,6 +416,15 @@ class Geometry:
         model.vao=vertex.vao
         model.vbo=vertex.vbo
         model.vertex_count=len(indices)
+
+        vertex = Vertex(model.vertices, indices)
+        vertex.create_data_3d(6)
+
+        cls.register(vertex)
+
+        model.vao = vertex.vao
+
+
         return model
 
     @classmethod
@@ -413,7 +448,20 @@ class Geometry:
         vertex=Vertex(vertices,indices)
         vertex.create_data_textured_3d()
 
-        return Billboard(x,y,z,width,height,vertex.vao,vertex.vbo,texture,shader)
+        vertex = Vertex(vertices, indices)
+        vertex.create_data_textured_3d()
+
+        cls.register(vertex)
+
+        return Billboard(
+            x, y, z,
+            width, height,
+            vertex.vao,
+            vertex.vbo,
+            texture,
+            shader
+        )
+
 
     @classmethod
     def update_billboard(cls,billboard):
