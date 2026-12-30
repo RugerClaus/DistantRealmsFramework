@@ -107,8 +107,6 @@ class Window:
             self.system.backend.backcompat.circle(surface, color, center, radius, object)
 
     def draw_rect(self, surface, color, rect, width=0, border_radius=None, object=None):
-        if not isinstance(color, tuple):
-            log_error("color must be a tuple", object)
         if not isinstance(rect, self.system.backend.pygame.Rect):
             log_error("rect must be a self.system.backend.pygame.Rect")
             return
