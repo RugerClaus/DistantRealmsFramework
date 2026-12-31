@@ -1,6 +1,6 @@
 from core.ui.type import WIDGET
 from core.ui.element import UIElement
-from core.util.colors import white
+from core.util.colors import white,black
 class Label(UIElement):
     def __init__(self, system, id, text, font_size=30, position=(0.5, 0.1),color=white):
         self.type = WIDGET.LABEL
@@ -15,7 +15,8 @@ class Label(UIElement):
 
     def set_text(self, text,color = None):
         self.text = text
-        self.color = color if color else self.default_color
+        self.color = color if color else white
+        self.scale()
 
     def scale(self):
         self.font = self.system.font.get_font(self.font_size)
