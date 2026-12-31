@@ -35,7 +35,7 @@ To start the program with developer mode on:
 
 To skip the splash screen and start the program with developer mode on:
 
-```python3 main.py --devg```
+```python3 main.py --devns```
 
 For windows use:
  ```python main.py --flags```
