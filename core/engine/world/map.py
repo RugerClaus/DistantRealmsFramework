@@ -62,6 +62,17 @@ class Map:
     def total_rows(self):
         return self.rows * self.map_height
 
+    def get_cell(self, column, row):
+
+        if column < 0 or column >= self.columns:
+            return None
+
+        if row < 0 or row >= self.rows:
+            return None
+
+        return self.cell_map[row][column]
+
+
     def set_cell(self, column, row, cell_id):
         if column < 0 or column >= self.columns:
             return
