@@ -1,0 +1,6 @@
+{
+    "type": "game world",
+    "name": "STONE",
+    "cell_palette": "cells.json",
+    "maps": []
+}

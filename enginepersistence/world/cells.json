@@ -1,0 +1,15 @@
+{
+    "type": "cell map",
+    "name": "cells",
+
+    "cell_map": {
+        "0": {
+            "name": "empty",
+            "color": null,
+            "properties": {
+                "collidable": false,
+                "receives_light": false
+            }
+        }
+    }
+}
