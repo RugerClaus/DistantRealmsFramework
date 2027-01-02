@@ -89,6 +89,27 @@ class Map:
 
         self.layer_dirty = True
 
+    def set_cells(self, changes):
+
+        for column, row, cell_id in changes:
+
+            if not (0 <= column < self.columns):
+                continue
+
+            if not (0 <= row < self.rows):
+                continue
+
+            if cell_id != 0 and cell_id not in self.cell_data_map:
+                raise ValueError(f"Unknown cell type: {cell_id}")
+
+            self.cell_map[row][column] = cell_id
+
+        # Rebuild the cell collection only once.
+        self.load_cells(self.cell_map)
+
+        self.layer_dirty = True
+
+
     def get_cell_rect(self, column, row):
         ww = self.system.window.get_width()
         wh = self.system.window.get_height()
