@@ -4,8 +4,9 @@ from core.engine.world.mechanics.environment.environment import Environment
 
 class World:
 
-    def __init__(self, system):
+    def __init__(self, system,world_name=None):
         self.system = system
+        self.world_name = world_name
         self.environment = None
         self.maps = []
         self.camera = Camera()
@@ -18,18 +19,17 @@ class World:
         self.load_start_time = 0
         self.load_time = 0
         
-    def load_world(self, filename=None):
+    def load_world(self):
         if not self.map_loader:
             return
 
         for map in self.maps:
             map.unload()
 
-        path = (
-            f"enginepersistence/world/{filename}.json"
-            if filename
-            else "enginepersistence/world/world.json"
-        )
+        if self.world_name is not None:
+            path = (
+                f"enginepersistence/world/{self.world_name}.json"
+            )
 
         self.maps = self.map_loader.load(path)
 
@@ -99,7 +99,7 @@ class World:
 
         self.load_start_time = self.system.time.performance_time()
 
-        self.environment = Environment(self.system)
+        self.environment = Environment(self.system,self)
 
         self.load_progress = 0.25
         self.load_message = "Preparing maps..."
